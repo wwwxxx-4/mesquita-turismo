@@ -1,5 +1,5 @@
 {
- "conferido_em": "2026-12-02T10:02:04.450Z",
+ "conferido_em": "2026-12-03T10:02:12.180Z",
  "fonte": "Intermac, cotação rápida pública",
  "faixas_idade": [
   [
@@ -16,7 +16,7 @@
   ]
  ],
  "desconto_familiar": 0.25,
- "cambio": 5.56,
+ "cambio": 5.5901,
  "tabelas": {
   "eua_canada": {
    "lazer": {
