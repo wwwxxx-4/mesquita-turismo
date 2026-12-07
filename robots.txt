@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+# 07/12/2026: /clique/ só conta cliques (não é página)
+Disallow: /clique/
 
 User-agent: GPTBot
 Allow: /
@@ -24,5 +26,6 @@ Allow: /
 
 User-agent: Bingbot
 Allow: /
+Disallow: /clique/
 
 Sitemap: https://www.mesquitaturismo.com.br/sitemap.xml

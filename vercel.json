@@ -77,6 +77,26 @@
       "source": "/:pagina/img/",
       "destination": "/:pagina/",
       "permanent": true
+    },
+    {
+      "source": "/(seguro-viagem-[a-z0-9-]+)",
+      "destination": "/seguro-viagem/$1",
+      "permanent": true
+    },
+    {
+      "source": "/paises-que-exigem-seguro-viagem",
+      "destination": "/seguro-viagem/paises-que-exigem-seguro-viagem",
+      "permanent": true
+    },
+    {
+      "source": "/seguro-viagem/seguro-viagem",
+      "destination": "/seguro-viagem",
+      "permanent": true
+    },
+    {
+      "source": "/inicio",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }
