@@ -906,7 +906,7 @@
   </url>
   <url>
     <loc>https://www.mesquitaturismo.com.br/passagens/sao-paulo-buenos-aires/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1393,6 +1393,12 @@
   <url>
     <loc>https://www.mesquitaturismo.com.br/promocoes-passagens/porto-alegre-e-mais-0512/</loc>
     <lastmod>2026-12-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.mesquitaturismo.com.br/promocoes-passagens/buenos-aires-0712/</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
