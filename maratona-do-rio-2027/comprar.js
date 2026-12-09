@@ -1,14 +1,15 @@
 // Monte seu pacote da Maratona do Rio 2027 e pague pelo Mercado Pago.
 // O valor mostrado aqui é só para o cliente ver; quem calcula de verdade é o /api/maratona.
 (function () {
-  var APTO = 2450;
+  // preços já com a taxa do pagamento (o servidor confere e manda os mesmos no GET)
+  var APTO = 4737;
   var PROVAS = {
-    '21k': { nome: 'Meia maratona (21 km)', valor: 890 },
-    '42k': { nome: 'Maratona (42 km)', valor: 900 },
-    desafio: { nome: 'Desafio (21 km + 42 km)', valor: 1590 },
+    '21k': { nome: 'Meia maratona (21 km)', valor: 937 },
+    '42k': { nome: 'Maratona (42 km)', valor: 948 },
+    desafio: { nome: 'Desafio (21 km + 42 km)', valor: 1674 },
     acompanhante: { nome: 'Acompanhante, sem prova', valor: 0 }
   };
-  var MAX = 10;
+  var MAX = 10, RESTAM = null, TOTAL_APTOS = 5;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var brl = function (v) { return 'R$ ' + v.toLocaleString('pt-BR'); };
   var form = $('#mr-form');
@@ -20,10 +21,25 @@
   selP.value = 2;
 
   function aptos() {
-    var n = +selP.value, atual = +selA.value || 0;
+    var n = +selP.value, atual = +selA.value || 0, teto = RESTAM == null ? n : Math.min(n, RESTAM);
     selA.innerHTML = '';
-    for (var a = Math.ceil(n / 2); a <= n; a++) selA.add(new Option(a + (a === 1 ? ' apartamento' : ' apartamentos'), a));
-    selA.value = atual >= Math.ceil(n / 2) && atual <= n ? atual : Math.ceil(n / 2);
+    for (var a = Math.ceil(n / 2); a <= teto; a++) selA.add(new Option(a + (a === 1 ? ' apartamento' : ' apartamentos'), a));
+    if (!selA.options.length) selA.add(new Option('sem apartamento para ' + n + ' pessoas', 0));
+    selA.value = atual >= Math.ceil(n / 2) && atual <= teto ? atual : selA.options[0].value;
+    estoque();
+  }
+  function estoque() {
+    var el = $('#mr-estoque'), n = +selP.value;
+    if (!el || RESTAM == null) return;
+    if (RESTAM <= 0) {
+      el.innerHTML = '<b>Apartamentos esgotados.</b> Chame a gente no WhatsApp para ver outras opções.';
+      el.className = 'mr-estoque mr-esgotado'; bt.disabled = true; bt.textContent = 'Esgotado';
+      return;
+    }
+    el.innerHTML = 'Restam <b>' + RESTAM + ' de ' + TOTAL_APTOS + '</b> apartamentos no Petit Rio Hotel.';
+    el.className = 'mr-estoque' + (RESTAM <= 2 ? ' mr-poucos' : '');
+    var falta = Math.ceil(n / 2) > RESTAM;
+    bt.disabled = falta; bt.textContent = falta ? 'Diminua o número de pessoas' : 'Ir para o pagamento';
   }
 
   function bloco(i) {
@@ -101,11 +117,12 @@
     if (!$('#mr-aceite').checked) return erro('Marque que concorda com o uso dos dados para a reserva e a inscrição.');
     if (window.MR_DEMO) return demo(dados);
     bt.disabled = true; bt.textContent = 'Gerando o pagamento...';
-    fetch('/api/maratona', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ aptos: +selA.value, pessoas: dados, total: +form.dataset.total }) })
+    fetch('/api/maratona', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ aptos: +selA.value, pessoas: dados, total: +form.dataset.total, pagina: location.pathname }) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (x) {
         if (x.ok && x.j.initPoint) { location.href = x.j.initPoint; return; }
         bt.disabled = false; bt.textContent = 'Ir para o pagamento';
+        if (x.j.restam != null) { RESTAM = x.j.restam; aptos(); calcular(); }
         erro(x.j.error || 'Não deu certo. Tente de novo ou chame no WhatsApp.');
       })
       .catch(function () { bt.disabled = false; bt.textContent = 'Ir para o pagamento'; erro('Sem conexão. Tente de novo ou chame no WhatsApp.'); });
@@ -147,7 +164,7 @@
   var st = new URLSearchParams(location.search).get('status');
   if (st) {
     var aviso = $('#mr-retorno');
-    var txt = { approved: 'Pagamento aprovado! Recebemos o seu pedido e vamos chamar no WhatsApp para confirmar a inscrição e o hotel.', pending: 'Pagamento em análise. Assim que o Mercado Pago confirmar, a gente chama você no WhatsApp.', failure: 'O pagamento não foi concluído. Você pode tentar de novo abaixo ou chamar a gente no WhatsApp.' }[st];
+    var txt = { approved: 'Pagamento aprovado! Vamos chamar você no WhatsApp, enviar o voucher do Petit Rio Hotel e fazer a inscrição na prova na Go Dream com os dados informados.', pending: 'Pagamento em análise. Assim que o Mercado Pago confirmar, a gente chama você no WhatsApp.', failure: 'O pagamento não foi concluído. Você pode tentar de novo abaixo ou chamar a gente no WhatsApp.' }[st];
     if (txt) { aviso.textContent = txt; aviso.className = 'mr-msg ' + (st === 'failure' ? 'mr-erro' : 'mr-ok'); aviso.hidden = false; setTimeout(function () { aviso.scrollIntoView({ block: 'center' }); }, 300); }
   }
 
@@ -161,5 +178,15 @@
     });
   });
 
+  for (var p = 1; p <= MAX; p++) selP.options[p - 1].disabled = false;
   aptos(); pessoas();
+  if (!window.MR_DEMO) {
+    fetch('/api/maratona', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (typeof j.restam !== 'number') return;
+      RESTAM = j.restam;
+      for (var p = 1; p <= MAX; p++) selP.options[p - 1].disabled = Math.ceil(p / 2) > RESTAM;
+      if (Math.ceil(+selP.value / 2) > RESTAM && RESTAM > 0) { selP.value = Math.min(+selP.value, RESTAM * 2); pessoas(); }
+      aptos(); calcular();
+    }).catch(function () {});
+  }
 })();

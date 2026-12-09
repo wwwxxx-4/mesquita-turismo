@@ -35,6 +35,10 @@
       "destination": "https://viagem.mesquitaturismo.com.br/api/reserva"
     },
     {
+      "source": "/api/maratona",
+      "destination": "https://viagem.mesquitaturismo.com.br/api/maratona"
+    },
+    {
       "source": "/seguro-viagem",
       "destination": "https://seguros.mesquitaturismo.com.br/seguro-viagem"
     },
