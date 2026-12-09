@@ -108,6 +108,11 @@
       "permanent": true
     },
     {
+      "source": "/teste-maratona-rio/",
+      "destination": "/maratona-do-rio-2027/",
+      "permanent": true
+    },
+    {
       "source": "/teste-maratona-rio/:path*",
       "destination": "/maratona-do-rio-2027/",
       "permanent": true
