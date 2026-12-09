@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pacote Maratona do Rio 2027: hotel + inscrição | Mesquita Turismo</title>
-<meta name="description" content="Pacote para a Maratona do Rio 2027, de 27 a 30 de maio: 3 noites no Petit Rio Hotel + inscrição nos 21 km, 42 km ou Desafio. Hotel: R$ 1.500 a diária do apto duplo. Vagas limitadas.">
+<meta name="description" content="Pacote para a Maratona do Rio 2027, de 27 a 30 de maio: 3 noites no Petit Rio Hotel + inscrição nos 21 km, 42 km ou Desafio. Monte o pacote e pague online em até 12x. São só 5 apartamentos.">
 <link rel="canonical" href="https://www.mesquitaturismo.com.br/maratona-do-rio-2027/">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pacote Maratona do Rio 2027: hotel + inscrição">
-<meta property="og:description" content="27 a 30 de maio, feriado de Corpus Christi. 3 noites no Petit Rio Hotel + inscrição a partir de R$ 3.140 por pessoa.">
+<meta property="og:description" content="27 a 30 de maio, feriado de Corpus Christi. 3 noites no Petit Rio Hotel + inscrição a partir de R$ 3.306 por pessoa. Compra online.">
 <meta property="og:url" content="https://www.mesquitaturismo.com.br/maratona-do-rio-2027/">
 <meta property="og:image" content="https://www.mesquitaturismo.com.br/maratona-do-rio-2027/img/og.jpg">
 <meta property="og:locale" content="pt_BR">
@@ -43,7 +43,38 @@
 .nota{font-size:14px;color:var(--tinta-3)}
 .vagas{display:flex;align-items:center;gap:12px;background:#fff4d6;border:2px solid #f2b705;border-radius:14px;padding:14px 18px;margin:14px 0 18px;font-size:17px;color:#5a4300}
 .vagas b{background:#d62828;color:#fff;border-radius:999px;padding:5px 12px;font-size:14px;letter-spacing:.5px;white-space:nowrap}
+.mr{background:var(--folha);border:2px solid var(--cta);border-radius:16px;padding:20px 22px;margin:18px 0 26px}
+.mr h2{margin-top:0}
+.mr-topo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 4px}
+.mr label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.mr input,.mr select{font:inherit;font-weight:400;font-size:16px;padding:10px 12px;border:1px solid var(--linha);border-radius:10px;background:#fff;width:100%;box-sizing:border-box}
+.mr-pessoa{border:1px solid var(--linha);border-radius:12px;padding:12px 14px 14px;margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;background:#fff}
+.mr-pessoa legend{font-weight:700;padding:0 6px}
+.mr-largo{grid-column:1/-1}
+.mr-camisa{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;flex-wrap:wrap}
+.mr .mr-t{flex-direction:row;align-items:center;gap:6px;border:1px solid var(--linha);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:15px}
+.mr .mr-t input{width:auto;padding:0}
+.mr-resumo table{display:table!important;width:100%!important;border-collapse:collapse;margin:16px 0 6px;font-size:15px;border:0}
+.mr-resumo td{border-left:0!important;border-right:0!important;border-top:0!important;background:none!important}
+.mr-resumo td{padding:8px 4px;border-bottom:1px solid var(--linha)}
+.mr-resumo td:nth-child(2),.mr-resumo td:nth-child(3){text-align:right;white-space:nowrap}
+.mr-total td{font-family:"Barlow Condensed",sans-serif;font-size:28px;font-weight:800;color:#0a8a43;border-bottom:0}
+.mr .mr-aceite{flex-direction:row;align-items:flex-start;gap:8px;font-weight:400;margin:10px 0}
+.mr .mr-aceite input{width:auto;margin-top:3px}
+.mr-pagar{background:var(--cta);color:#fff;font:inherit;font-weight:700;font-size:18px;border:0;border-radius:999px;padding:14px 26px;cursor:pointer;width:100%}
+.mr-pagar:disabled{opacity:.6;cursor:wait}
+.mr-msg{border-radius:12px;padding:12px 14px;margin:12px 0;font-weight:600}
+.mr-msg:empty{display:none}
+.mr-erro{background:#fde8e8;color:#8a1c1c}
+.mr-ok{background:#e3f6ea;color:#0a5c2e}
+@media (max-width:720px){.mr{padding:16px 14px}.mr-topo,.mr-pessoa{grid-template-columns:1fr}}
 @media (max-width:720px){.capa img{height:220px!important}.precos{grid-template-columns:1fr}.dois{grid-template-columns:1fr}.dois img{max-width:340px;margin:0 auto}}
+.mr-estoque{background:#eef6ff;border:1px solid #bcd7f5;border-radius:12px;padding:10px 14px;margin:8px 0 12px;font-size:15.5px}
+.mr-poucos{background:#fff4d6;border-color:#f2b705}
+.mr-esgotado{background:#fde8e8;border-color:#e5a3a3;color:#8a1c1c}
+.mr-emissao{margin-top:20px;border-top:1px solid var(--linha);padding-top:14px}
+.mr-emissao h3{margin:0 0 8px;font-size:19px}
+.mr-emissao li{margin:6px 0}
 </style>
 </head>
 <body>
@@ -75,26 +106,52 @@
 </ul>
 
 <h2>Pacote: hospedagem + inscrição</h2>
-<p>Preço por pessoa, em quarto duplo, com 3 noites (27 a 30 de maio de 2027) e a inscrição na prova escolhida. O hotel sai por <strong>R$ 1.500 a diária do apartamento duplo</strong>: R$ 4.500 as 3 diárias para 2 pessoas (R$ 2.250 por pessoa), somado à inscrição de cada um.</p>
+<p>Preço por pessoa, em quarto duplo, com 3 noites (27 a 30 de maio de 2027) e a inscrição na prova escolhida. O apartamento duplo no Petit Rio sai por <strong>R$ 4.737 as 3 diárias</strong>, para 1 ou 2 pessoas (R$ 2.368,50 por pessoa em dupla), somado à inscrição de cada um.</p>
 <div class="precos">
-  <div class="preco"><h3>Meia maratona</h3><div class="km">21 km</div><div class="de">a partir de</div><div class="v">R$ 3.140</div><div class="pp">por pessoa</div><a class="bt" href="https://wa.me/5511953967095?text=Ol%C3%A1%2C%20quero%20o%20pacote%20da%20Maratona%20do%20Rio%202027%20com%20a%20meia%20maratona%20(21%20km)." rel="noopener">Quero este</a></div>
-  <div class="preco"><h3>Maratona</h3><div class="km">42 km</div><div class="de">a partir de</div><div class="v">R$ 3.150</div><div class="pp">por pessoa</div><a class="bt" href="https://wa.me/5511953967095?text=Ol%C3%A1%2C%20quero%20o%20pacote%20da%20Maratona%20do%20Rio%202027%20com%20a%20maratona%20(42%20km)." rel="noopener">Quero este</a></div>
-  <div class="preco"><h3>Desafio</h3><div class="km">21 km + 42 km</div><div class="de">a partir de</div><div class="v">R$ 3.840</div><div class="pp">por pessoa</div><a class="bt" href="https://wa.me/5511953967095?text=Ol%C3%A1%2C%20quero%20o%20pacote%20da%20Maratona%20do%20Rio%202027%20com%20o%20Desafio%20(21%20%2B%2042%20km)." rel="noopener">Quero este</a></div>
+  <div class="preco"><h3>Meia maratona</h3><div class="km">21 km</div><div class="de">a partir de</div><div class="v">R$ 3.306</div><div class="pp">por pessoa</div><a class="bt" href="#comprar" data-prova="21k">Quero este</a></div>
+  <div class="preco"><h3>Maratona</h3><div class="km">42 km</div><div class="de">a partir de</div><div class="v">R$ 3.317</div><div class="pp">por pessoa</div><a class="bt" href="#comprar" data-prova="42k">Quero este</a></div>
+  <div class="preco"><h3>Desafio</h3><div class="km">21 km + 42 km</div><div class="de">a partir de</div><div class="v">R$ 4.043</div><div class="pp">por pessoa</div><a class="bt" href="#comprar" data-prova="desafio">Quero este</a></div>
 </div>
-<p class="nota"><strong>Vagas limitadas.</strong> Valores sujeitos à disponibilidade do hotel e das inscrições. As provas de 5 km e 10 km também estão disponíveis: consulte. A passagem aérea é cotada à parte, saindo da sua cidade.</p>
+<p class="nota"><strong>Vagas limitadas.</strong> São 5 apartamentos. Valores para pagamento online pelo Mercado Pago, em até 12x no cartão (os juros da parcela aparecem no pagamento). As provas de 5 km e 10 km também estão disponíveis: consulte. A passagem aérea é cotada à parte, saindo da sua cidade.</p>
 
 <h2>Valor das inscrições</h2>
 <p>A inscrição é vendida junto com o hotel ou com a passagem aérea. <strong>Não vendemos só a inscrição.</strong></p>
 <table>
   <thead><tr><th>Prova</th><th>Distância</th><th>Inscrição</th></tr></thead>
   <tbody>
-    <tr><td>Meia maratona</td><td>21 km</td><td><strong>R$ 890</strong></td></tr>
-    <tr><td>Maratona</td><td>42 km</td><td><strong>R$ 900</strong></td></tr>
-    <tr><td>Desafio</td><td>21 km + 42 km</td><td><strong>R$ 1.590</strong></td></tr>
+    <tr><td>Meia maratona</td><td>21 km</td><td><strong>R$ 937</strong></td></tr>
+    <tr><td>Maratona</td><td>42 km</td><td><strong>R$ 948</strong></td></tr>
+    <tr><td>Desafio</td><td>21 km + 42 km</td><td><strong>R$ 1.674</strong></td></tr>
     <tr><td>Provas curtas</td><td>5 km e 10 km</td><td>consulte</td></tr>
   </tbody>
 </table>
 <p class="nota"><strong>Vagas limitadas.</strong> Valor por inscrição, sujeito à disponibilidade. Inscrição + aéreo: a passagem é cotada de acordo com a sua cidade de saída.</p>
+
+<section class="mr" id="comprar">
+<h2>Monte seu pacote e pague online</h2>
+<p>Escolha quantas pessoas vão, quantos apartamentos (até 2 pessoas por apto) e a prova de cada um. Quem vai só acompanhar fica no apto sem pagar inscrição.</p>
+<div class="mr-estoque" id="mr-estoque">Consultando os apartamentos...</div>
+<div class="mr-msg" id="mr-retorno" hidden></div>
+<form id="mr-form">
+  <div class="mr-topo">
+    <label>Quantas pessoas<select id="mr-pessoas"></select></label>
+    <label>Apartamentos<select id="mr-aptos"></select></label>
+  </div>
+  <div id="mr-lista"></div>
+  <div class="mr-resumo" id="mr-resumo"></div>
+  <label class="mr-aceite"><input type="checkbox" id="mr-aceite"> Concordo que a Mesquita Turismo use estes dados para fazer a reserva do hotel e a inscrição na prova.</label>
+  <div class="mr-msg" id="mr-msg"></div>
+  <button class="mr-pagar" id="mr-pagar" type="submit">Ir para o pagamento</button>
+</form>
+<div class="mr-emissao">
+  <h3>Como funciona depois da compra</h3>
+  <ol>
+    <li>Assim que o pagamento é aprovado, a gente confirma tudo com você pelo WhatsApp.</li>
+    <li>Enviamos o <strong>voucher do Petit Rio Hotel</strong> com os nomes de quem vai ficar em cada apartamento.</li>
+    <li>Fazemos a <strong>inscrição de cada corredor na prova</strong>, com os dados informados aqui, na <strong>Go Dream</strong>, organizadora da Maratona do Rio.</li>
+  </ol>
+</div>
+</section>
 
 <h2>O hotel: Petit Rio Hotel</h2>
 <div class="dois">
@@ -147,8 +204,9 @@
     <p>WhatsApp <a href="https://wa.me/5511953967095" rel="noopener">(11) 95396-7095</a> · <a href="/quem-somos/">Quem somos</a> · <a href="/perguntas-frequentes/">Perguntas frequentes</a> · <a href="/">Página inicial</a></p>
   </div>
 </footer>
+<script src="/maratona-do-rio-2027/comprar.js?v=3" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.mesquitaturismo.com.br/"},{"@type":"ListItem","position":2,"name":"Maratona do Rio 2027","item":"https://www.mesquitaturismo.com.br/maratona-do-rio-2027/"}]},{"@type":"WebPage","@id":"https://www.mesquitaturismo.com.br/maratona-do-rio-2027/","url":"https://www.mesquitaturismo.com.br/maratona-do-rio-2027/","name":"Pacote Maratona do Rio 2027: hotel + inscrição","inLanguage":"pt-BR","dateModified":"2026-12-08","publisher":{"@id":"https://www.mesquitaturismo.com.br/#organization"}},{"@type":"TouristTrip","name":"Pacote Maratona do Rio 2027","description":"3 noites no Petit Rio Hotel + inscrição na Maratona do Rio 2027 (21 km, 42 km ou Desafio).","offers":[{"@type":"Offer","name":"Pacote meia maratona 21 km","price":"3140","priceCurrency":"BRL"},{"@type":"Offer","name":"Pacote maratona 42 km","price":"3150","priceCurrency":"BRL"},{"@type":"Offer","name":"Pacote Desafio 21 km + 42 km","price":"3840","priceCurrency":"BRL"},{"@type":"Offer","name":"Inscrição meia maratona 21 km","price":"890","priceCurrency":"BRL"},{"@type":"Offer","name":"Inscrição maratona 42 km","price":"900","priceCurrency":"BRL"},{"@type":"Offer","name":"Inscrição Desafio 21 km + 42 km","price":"1590","priceCurrency":"BRL"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.mesquitaturismo.com.br/"},{"@type":"ListItem","position":2,"name":"Maratona do Rio 2027","item":"https://www.mesquitaturismo.com.br/maratona-do-rio-2027/"}]},{"@type":"WebPage","@id":"https://www.mesquitaturismo.com.br/maratona-do-rio-2027/","url":"https://www.mesquitaturismo.com.br/maratona-do-rio-2027/","name":"Pacote Maratona do Rio 2027: hotel + inscrição","inLanguage":"pt-BR","dateModified":"2026-12-09","publisher":{"@id":"https://www.mesquitaturismo.com.br/#organization"}},{"@type":"TouristTrip","name":"Pacote Maratona do Rio 2027","description":"3 noites no Petit Rio Hotel + inscrição na Maratona do Rio 2027 (21 km, 42 km ou Desafio).","offers":[{"@type":"Offer","name":"Pacote meia maratona 21 km","price":"3306","priceCurrency":"BRL"},{"@type":"Offer","name":"Pacote maratona 42 km","price":"3317","priceCurrency":"BRL"},{"@type":"Offer","name":"Pacote Desafio 21 km + 42 km","price":"4043","priceCurrency":"BRL"},{"@type":"Offer","name":"Inscrição meia maratona 21 km","price":"937","priceCurrency":"BRL"},{"@type":"Offer","name":"Inscrição maratona 42 km","price":"948","priceCurrency":"BRL"},{"@type":"Offer","name":"Inscrição Desafio 21 km + 42 km","price":"1674","priceCurrency":"BRL"}]}]}
 </script>
 </body>
 </html>
