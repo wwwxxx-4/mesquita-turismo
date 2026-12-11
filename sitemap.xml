@@ -906,13 +906,13 @@
   </url>
   <url>
     <loc>https://www.mesquitaturismo.com.br/passagens/sao-paulo-buenos-aires/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.mesquitaturismo.com.br/passagens/sao-paulo-rio-de-janeiro/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1489,6 +1489,12 @@
   <url>
     <loc>https://www.mesquitaturismo.com.br/promocoes-passagens/navegantes-1012/</loc>
     <lastmod>2026-12-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.mesquitaturismo.com.br/promocoes-passagens/aruba-e-cancun-1112/</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
