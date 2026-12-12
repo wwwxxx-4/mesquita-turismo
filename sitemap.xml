@@ -906,25 +906,25 @@
   </url>
   <url>
     <loc>https://www.mesquitaturismo.com.br/passagens/sao-paulo-buenos-aires/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.mesquitaturismo.com.br/passagens/sao-paulo-rio-de-janeiro/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.mesquitaturismo.com.br/passagens/sao-paulo-recife/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.mesquitaturismo.com.br/passagens/sao-paulo-brasilia/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1531,6 +1531,12 @@
   <url>
     <loc>https://www.mesquitaturismo.com.br/promocoes-passagens/rio-de-janeiro-e-mais-1112/</loc>
     <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.mesquitaturismo.com.br/promocoes-passagens/fortaleza-e-mais-1212/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
